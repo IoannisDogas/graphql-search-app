@@ -27,6 +27,34 @@
 
 ```
 
+## Select correct directory for published branch
+
+From graphql-search-app root:
+
+1. Remove-Item -Recurse -Force frontend\.git
+2. git init
+3. Create a .gitignore
+
+```
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env
+.env
+
+# Build
+frontend/build/
+backend/dist/
+```
+
+Add all commits
+
+1. git add .
+2. git commit -m "Initial commit: GraphQL search app (frontend + backend)"
+
 # Todo
 
 🔹 Debounce on the GraphQL query
