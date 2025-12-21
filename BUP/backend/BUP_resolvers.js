@@ -6,10 +6,13 @@ export const resolvers = {
       try {
         const url = `https://api.chucknorris.io/jokes/search?query=${query}`;
         const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`Response status: ${response.status}`);
+        }
         const data = await response.json();
         return data.result;
       } catch (error) {
-        console.error(`searchJokes error`, error);
+        console.error(`searchJokes error`, error.message);
         throw new Error("Failed to fetch jokes");
       }
     },
