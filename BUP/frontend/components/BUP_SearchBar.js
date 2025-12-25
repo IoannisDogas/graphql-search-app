@@ -65,6 +65,27 @@ const SearchBar = ({ handleQueryTerm }) => {
     setQuery(e.target.value);
   };
 
+  /*
+  Why "|| []" in "handleQueryTerm(data?.searchJokes || [], loading);" instead of "queryResults?.map((queryResult)" in Results.js ? without one of them the error is:
+  "Can't access property "map", queryResults is undefined"
+  
+ "|| []" guarantees a stable data shape:
+    1 queryResults is always an array
+    2 .map() is always safe
+    3. Your child component doesn’t need to defend itself
+      This is not accidental — it’s a design choice.
+
+"queryResults?.map((queryResult)"
+
+1 It pushes responsibility to the UI
+2 Now every component must “guess” whether data exists.
+3 It hides data bugs
+4 If the backend returns the wrong shape, you won’t notice.
+5 It spreads defensive code everywhere
+6 You’ll end up with ?. in many components.
+  
+  */
+
   useEffect(() => {
     handleQueryTerm(data?.searchJokes || [], loading);
   }, [data, loading, handleQueryTerm]);
