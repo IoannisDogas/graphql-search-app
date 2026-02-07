@@ -39,6 +39,11 @@ export const resolvers = {
 
 // export const resolvers = {
 //   Query: {
+// way 1
+// searchJokes: (_, args) => {
+//       return jokes(args.query);
+//     },
+// way 2
 //     searchJokes: (_, { query }) => {
 //       return jokes(query);
 //     },
