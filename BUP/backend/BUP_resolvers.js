@@ -18,3 +18,29 @@ export const resolvers = {
     },
   },
 };
+
+// alternative way ///////////////////////////////////////////////////////////////
+
+// const jokes = async (query) => {
+//   try {
+//     const url = `https://api.chucknorris.io/jokes/search?query=${query}`;
+//     const response = await fetch(url);
+//     if (!response.ok) {
+//       throw new Error(`response.status: `, response.status);
+//     }
+
+//     const data = await response.json();
+//     return data.result;
+//   } catch (error) {
+//     console.error(error.message);
+//     throw new Error(`Not fetched`);
+//   }
+// };
+
+// export const resolvers = {
+//   Query: {
+//     searchJokes: (_, { query }) => {
+//       return jokes(query);
+//     },
+//   },
+// };
