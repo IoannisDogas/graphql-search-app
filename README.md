@@ -10,6 +10,8 @@
 2. npx create-react-app frontend
 3. cd frontend
 4. npm install @apollo/client@3 graphql
+5. npm install -D @types/react @types/react-dom
+6. npx tsc --init
 
 ## backend
 
