@@ -1,5 +1,8 @@
+
 import { gql, useLazyQuery } from "@apollo/client";
 import { useState, useRef, useEffect } from "react";
+import {SearchBarProps,SearchJokesData,SearchJokesVariables} from '../typeDefinitions/Jokes';
+
 
 const SEARCH_JOKES = gql`
   query SearchJokes($query: String!) {
@@ -10,12 +13,16 @@ const SEARCH_JOKES = gql`
   }
 `;
 
-const SearchBar = ({ handleQueryTerm }) => {
-  const [query, setQuery] = useState("");
-  const debounceRef = useRef(null);
-  const abortControllerRef = useRef(null);
+const SearchBar = ({ handleQueryTerm }: SearchBarProps) => {
+  const [query, setQuery] = useState<string>("");
 
-  const [searchJokes, { data, loading }] = useLazyQuery(SEARCH_JOKES, {
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  const [searchJokes, { data, loading }] = useLazyQuery<
+    SearchJokesData,
+    SearchJokesVariables
+  >(SEARCH_JOKES, {
     fetchPolicy: "no-cache",
   });
 
@@ -45,6 +52,7 @@ const SearchBar = ({ handleQueryTerm }) => {
       // 2 Create a NEW controller for NEW request
       const controller = new AbortController();
       abortControllerRef.current = controller;
+
       searchJokes({
         variables: { query },
         context: {
@@ -57,11 +65,13 @@ const SearchBar = ({ handleQueryTerm }) => {
     }, 600);
 
     return () => {
-      clearTimeout(debounceRef.current);
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
     };
   }, [handleQueryTerm, query, searchJokes]);
 
-  const handleQueryChange = (e) => {
+  const handleQueryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
   };
 

@@ -1,7 +1,14 @@
-import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
+
+import {
+  ApolloClient,
+  InMemoryCache,
+  ApolloProvider,
+} from "@apollo/client";
 import Results from "./components/Results";
 import SearchBar from "./components/SearchBar";
 import { useCallback, useState } from "react";
+import {Joke} from './typeDefinitions/Jokes';
+
 
 const client = new ApolloClient({
   uri: `http://localhost:4000/graphql`,
@@ -9,13 +16,16 @@ const client = new ApolloClient({
 });
 
 const App = () => {
-  const [queryResults, setQueryResults] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [queryResults, setQueryResults] = useState<Joke[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const handleQueryTerm = useCallback((data, loading) => {
-    setLoading(loading);
-    setQueryResults(data);
-  }, []);
+  const handleQueryTerm = useCallback(
+    (data: Joke[], loading: boolean): void => {
+      setLoading(loading);
+      setQueryResults(data);
+    },
+    []
+  );
 
   return (
     <ApolloProvider client={client}>

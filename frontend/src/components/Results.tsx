@@ -1,7 +1,12 @@
-const Results = ({ queryResults, loading }) => {
+import {ResultsProps} from '../typeDefinitions/Jokes';
+
+
+
+const Results = ({ queryResults, loading }: ResultsProps) => {
   if (loading) {
-    return <p>Loading...</p>;
+    return <h3>Loading...</h3>;
   }
+
 
   return (
     <ol>
