@@ -1,8 +1,0 @@
-type Joke {
-  id: ID!
-  value: String!
-}
-
-type Query {
-  searchJokes(query: String!): [Joke]
-}
