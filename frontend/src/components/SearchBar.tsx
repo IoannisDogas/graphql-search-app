@@ -39,7 +39,7 @@ const SearchBar = ({ handleQueryTerm }: SearchBarProps) => {
     }
 
     if (!query.trim()) {
-      handleQueryTerm([], false);
+      handleQueryTerm([], false,"");
       return;
     }
 
@@ -76,8 +76,8 @@ const SearchBar = ({ handleQueryTerm }: SearchBarProps) => {
   };
 
   useEffect(() => {
-    handleQueryTerm(data?.searchJokes || [], loading);
-  }, [data, loading, handleQueryTerm]);
+    handleQueryTerm(data?.searchJokes || [], loading,query);
+  }, [data, loading, handleQueryTerm,query]);
 
   return (
     <div>

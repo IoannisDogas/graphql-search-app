@@ -18,21 +18,23 @@ const client = new ApolloClient({
 const App = () => {
   const [queryResults, setQueryResults] = useState<Joke[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
+  const [searchTerm, setSearchTerm] = useState<string>("");
 
-  const handleQueryTerm = useCallback(
-    (data: Joke[], loading: boolean): void => {
-      setLoading(loading);
-      setQueryResults(data);
-    },
-    []
-  );
+const handleQueryTerm = useCallback(
+  (data: Joke[], loading: boolean, query: string): void => {
+    setLoading(loading);
+    setQueryResults(data);
+    setSearchTerm(query);
+  },
+  []
+);
 
   return (
     <ApolloProvider client={client}>
       <div style={{ margin: "1rem" }}>
         <h1>Chuck Norris jokes</h1>
         <SearchBar handleQueryTerm={handleQueryTerm} />
-        <Results queryResults={queryResults} loading={loading} />
+        <Results queryResults={queryResults} loading={loading}  searchTerm={searchTerm}/>
       </div>
     </ApolloProvider>
   );

@@ -6,10 +6,11 @@ export interface Joke {
 export interface ResultsProps {
   queryResults: Joke[];
   loading: boolean;
+   searchTerm: string;
 }
 
 export interface SearchBarProps {
-  handleQueryTerm: (jokes: Joke[], loading: boolean) => void;
+  handleQueryTerm: (jokes: Joke[], loading: boolean,query: string) => void;
 }
 
 export interface SearchJokesData {
