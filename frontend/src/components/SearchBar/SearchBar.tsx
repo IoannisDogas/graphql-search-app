@@ -1,7 +1,7 @@
-
+import './SearchBar.css'
 import { gql, useLazyQuery } from "@apollo/client";
 import { useState, useRef, useEffect } from "react";
-import {SearchBarProps,SearchJokesData,SearchJokesVariables} from '../typeDefinitions/Jokes';
+import {SearchBarProps,SearchJokesData,SearchJokesVariables} from '../../typeDefinitions/Jokes';
 
 
 const SEARCH_JOKES = gql`
@@ -80,7 +80,7 @@ const SearchBar = ({ handleQueryTerm }: SearchBarProps) => {
   }, [data, loading, handleQueryTerm,query]);
 
   return (
-    <div>
+    <div className="seachbar-container">
       <input
         type="text"
         value={query}

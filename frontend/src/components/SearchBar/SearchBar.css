@@ -1,0 +1,49 @@
+
+
+@media screen and (min-width: 320px) {
+
+.seachbar-container {
+	margin: 15px 0;
+     text-align: center;
+}
+
+
+.seachbar-container input {
+	font-size: 1rem;
+	border: 2px solid black;
+	border-radius: 5px;
+	width: 95%;
+	padding: 5px;
+}
+
+	.flex-container {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		justify-content: space-between;
+		align-content: flex-start;
+		align-items: stretch;
+		}
+	
+	.flex-item:nth-child(1) {
+		order: 0;
+		flex: 0 1 auto;
+		align-self: auto;
+		}
+	
+	.flex-item:nth-child(2) {
+		order: 0;
+		flex: 0 1 auto;
+		align-self: auto;
+		}
+
+}
+
+@media screen and (min-width: 1024px) {
+
+.seachbar-container input {
+	width: 50%;
+    font-size: 1.2rem;
+}
+
+}

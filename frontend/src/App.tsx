@@ -1,11 +1,11 @@
-
+import './App.css';
 import {
   ApolloClient,
   InMemoryCache,
   ApolloProvider,
 } from "@apollo/client";
-import Results from "./components/Results";
-import SearchBar from "./components/SearchBar";
+import Results from "./components/Results/Results";
+import SearchBar from "./components/SearchBar/SearchBar";
 import { useCallback, useState } from "react";
 import {Joke} from './typeDefinitions/Jokes';
 
@@ -31,8 +31,8 @@ const handleQueryTerm = useCallback(
 
   return (
     <ApolloProvider client={client}>
-      <div style={{ margin: "1rem" }}>
-        <h1>Chuck Norris jokes</h1>
+      <div className="app-container" >
+        <h1 className="heading">Chuck Norris jokes</h1>
         <SearchBar handleQueryTerm={handleQueryTerm} />
         <Results queryResults={queryResults} loading={loading}  searchTerm={searchTerm}/>
       </div>
