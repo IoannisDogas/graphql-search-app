@@ -14,7 +14,7 @@ const Results = ({ queryResults, loading,searchTerm}: ResultsProps) => {
   }
   return (
     <div className='results-list-container'>
-      {queryResults.length>0 && <h4 className='total-results'>{`${queryResults.length} results found`}</h4>}
+      {queryResults.length>0 && <h4 className='total-results'>{`${queryResults.length} result(s) found`}</h4>}
     <ol className='results-list'>
       {queryResults.map((queryResult) => {
         return <li className='result' key={queryResult.id}>{queryResult.value}</li>;
