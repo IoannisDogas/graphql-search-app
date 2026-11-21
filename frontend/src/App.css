@@ -2,9 +2,6 @@
     box-sizing: border-box;
 }
 
-body{
-  background-color: lightgray;
-}
 
 .app-container {
 	margin: 0 5%;
@@ -13,7 +10,5 @@ body{
 
 .heading {
 	text-align: center;
-	background-color: navy;
-	color: white;
 	padding: 5px 0;
 }
